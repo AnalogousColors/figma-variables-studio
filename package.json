@@ -1,0 +1,30 @@
+{
+  "name": "@analogouscolor/figma-variables-studio",
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Free open-source Figma plugin generating native Figma Local Variables (including Light/Dark Dual Collection fallback for Figma Free plans), 11-step Oklab tonal scales, and APCA canvas specimens.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test \"tests/**/*.test.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnalogousColors/figma-variables-studio.git"
+  },
+  "homepage": "https://analogouscolor.com/figma",
+  "keywords": [
+    "figma-plugin",
+    "figma-variables",
+    "design-tokens",
+    "tailwind-v4",
+    "oklch",
+    "apca",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.106.0",
+    "esbuild": "^0.25.0",
+    "jszip": "^3.10.2"
+  }
+}

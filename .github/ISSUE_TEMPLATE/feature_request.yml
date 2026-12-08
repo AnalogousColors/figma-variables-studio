@@ -1,0 +1,17 @@
+name: Feature Request
+description: Propose a new token export format, perceptual harmony mode, or studio improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary of Feature
+      description: Explain what you want to build or export and why it benefits designers or engineers.
+    validations:
+      required: true
+  - type: textarea
+    id: specification
+    attributes:
+      label: Reference Format or Standard
+      description: E.g., W3C DTCG draft, Tailwind v4 @theme syntax, APCA-W3 spec, Material 3 shape token.

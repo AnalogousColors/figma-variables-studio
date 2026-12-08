@@ -1,0 +1,45 @@
+name: Submit a Daily or Cultural Palette
+description: Propose a curated 5-stop color palette or cultural harmony for featuring on analogouscolor.com/daily-palette with attribution.
+title: "[Palette]: "
+labels: ["palette-submission", "community"]
+body:
+  - type: input
+    id: palette_name
+    attributes:
+      label: Palette Theme Name
+      placeholder: "Tokyo Dusk Cement"
+    validations:
+      required: true
+  - type: input
+    id: hex_stops
+    attributes:
+      label: 5 HEX Color Stops (Canvas Base to Highlight)
+      placeholder: "#0B0E14, #1A2230, #4F46E5, #10B981, #E4E4E7"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - UI Dark Mode
+        - Japanese / Cultural Heritage
+        - Nordic Minimal
+        - Swiss Editorial
+        - Pastel & Botanical
+    validations:
+      required: true
+  - type: input
+    id: attribution
+    attributes:
+      label: Attribution URL (GitHub, X, Dribbble, or Portfolio)
+      placeholder: "https://x.com/yourhandle"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Inspiration & Contrast Notes
+      placeholder: Designed for dark-mode dashboards; tested against zinc inks at APCA 90 Lc.
+    validations:
+      required: true

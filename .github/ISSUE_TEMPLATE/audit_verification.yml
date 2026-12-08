@@ -1,0 +1,24 @@
+name: Accessibility & Metrology Audit Verification
+description: Report an APCA Lc, WCAG 2.1 contrast, halation, or gamut-clamping edge case for verification.
+title: "[Metrology]: "
+labels: ["metrology", "accessibility"]
+body:
+  - type: input
+    id: fg_bg
+    attributes:
+      label: Color Pair (Foreground on Background)
+      placeholder: "#18181B on #FAF9F6"
+    validations:
+      required: true
+  - type: input
+    id: measured_vs_expected
+    attributes:
+      label: Measured vs. Expected Output
+      placeholder: "Measured: Lc 74.1 / Expected: Lc 75.3 per APCA-W3 0.0.98G-4g"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Include font weight, font size, alpha compositing, or Display P3 details if applicable.

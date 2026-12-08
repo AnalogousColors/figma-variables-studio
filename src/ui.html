@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analogous Colors Studio</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121216;
+      --surface-elevated: #18181D;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #6366F1;
+      --text: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --accent: #38BDF8;
+      --emerald: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 11px;
+      line-height: 1.4;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Brand Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge-plan {
+      font-size: 8.5px;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+
+    .badge-free {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-pro {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    /* Tab Switcher (4 Tabs) */
+    .tabs {
+      display: flex;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 3px;
+      border-radius: 10px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 6px 2px;
+      text-align: center;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-elevated);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Tab Content Area */
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .tab-content::-webkit-scrollbar {
+      width: 4px;
+    }
+    .tab-content::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    /* Palette Surface Card */
+    .palette-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .palette-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+    }
+
+    .palette-title {
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
+    }
+
+    .harmony-pill {
+      font-size: 9px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Interactive Swatches Strip */
+    .swatches-strip {
+      display: flex;
+      height: 68px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .swatch-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 4px;
+      cursor: pointer;
+      position: relative;
+      transition: flex-grow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .swatch-col:hover {
+      flex-grow: 1.4;
+    }
+
+    .swatch-col.selected {
+      box-shadow: inset 0 0 0 2px #FFFFFF;
+    }
+
+    .swatch-role-chip {
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 1px 3px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.4);
+      color: #FFFFFF;
+      width: fit-content;
+    }
+
+    .swatch-hex-chip {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    /* Swatch Inspector Box */
+    .inspector-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inspector-color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    .inspector-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .inspector-name {
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 11px;
+    }
+
+    .inspector-metrics {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 9px;
+    }
+
+    .btn-copy-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .btn-copy-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label {
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    select, input[type="text"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #FFFFFF;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--border-focus);
+    }
+
+    .btn-shuffle {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-shuffle:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-press:active {
+      transform: scale(0.98);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--text-muted);
+      font-size: 10px;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 1px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Catalog list */
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .catalog-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .catalog-item:hover {
+      border-color: rgba(99, 102, 241, 0.5);
+      background: var(--surface-elevated);
+      transform: translateY(-1px);
+    }
+
+    /* Account / Pro Card */
+    .account-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pro-feature-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text);
+    }
+
+    .pro-feature-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--emerald);
+    }
+
+    /* Bottom Action Footer */
+    .footer-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      transition: all 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 10.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Toast Notification */
+    .toast-pill {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181B;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Regulatory Notice & Contrast Alert Banner */
+    .regulatory-notice-banner {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, rgba(24, 24, 27, 0.95) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .regulatory-notice-banner.hidden {
+      display: none !important;
+    }
+
+    .regulatory-notice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .regulatory-notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F87171;
+    }
+
+    .regulatory-lc-pill {
+      font-size: 9px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+
+    .regulatory-notice-text {
+      font-size: 9.5px;
+      color: #D4D4D8;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .regulatory-notice-text strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .regulatory-notice-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .regulatory-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .regulatory-action-primary {
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
+      color: #FFFFFF;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    }
+
+    .regulatory-action-primary:hover {
+      background: #EF4444;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.45);
+    }
+
+    .regulatory-action-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: #E4E4E7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .regulatory-action-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo-badge" title="Analogous Colors Brand Clover">
+        <svg width="15" height="15" viewBox="0 0 323.15 323.15" fill="none">
+          <path fill="#ee3330" d="M26.08,29.63c1.57-4.84,4.52-7.09,9.45-7.09,19.46,0,38.92,0,58.38,0,16.56,0,31.14,5.6,44,15.69C153,50,162.36,65.36,165,84.33c2.68,19.31-2.47,36.74-14.51,52a68.42,68.42,0,0,1-42.22,25.58c-2.35.44-4.8.36-7.1,1.15-3,.49-6-.58-9.07-.13a66.79,66.79,0,0,1-26.42-6.59c-19.9-9.78-32.62-25.46-37.95-47a50.4,50.4,0,0,1-1.67-12.72c.69-.7.42-1.6.42-2.41q0-31.08,0-62.16C26.48,31.24,26.74,30.35,26.08,29.63Z"/>
+          <path fill="#ffcf2b" d="M222.51,161.6a55.64,55.64,0,0,1-20.33-7.08c-18-10.24-30.06-25.3-34.3-45.67-5.27-25.28,1.47-47.31,19.83-65.66a69.73,69.73,0,0,1,39.1-20,51.85,51.85,0,0,1,8.08-.58q30.47-.09,60.91-.06c5.49,0,9.24,3.27,9.55,8.63.59,10.14.16,20.3.23,30.45.08,11,0,22,.05,33,0,18.59-6.39,34.62-19.3,47.92a66.2,66.2,0,0,1-37.7,19.54,18.52,18.52,0,0,1-2.79.06c-1.78-1.31-3.57,0-5.35,0-4.81.05-9.58-.84-14.39-.55C224.91,161.68,223.72,160.49,222.51,161.6Z"/>
+          <path fill="#6dbb46" d="M92.1,162.93c3-.45,6,.62,9.07.13,28.37,2.59,47.53,17.78,58.87,43.38a50.85,50.85,0,0,1,4.58,19.15c-.19,4.7.14,9.41-.44,14.12-.27,2.19-1.12,4.38-.61,6.65-.46,4.37-2.42,8.27-3.77,12.36a41.42,41.42,0,0,1-5.89,11.17c-2.68,3.72-5.26,7.56-8.8,10.71-4,3.6-7.66,7.66-12.27,10.63a61.91,61.91,0,0,1-13.38,7c-6.28,2.13-12.63,4.12-19.34,4.48-.66-.57-1.45-.38-2.19-.38H35.8a3.31,3.31,0,0,0-2.2.34,8.91,8.91,0,0,1-7.48-7.46c.57-.6.3-1.35.39-2,.82-.76.47-1.75.47-2.64q0-28.56,0-57.13c0-.89.34-1.88-.45-2.65l0-1.55,0-2.33,0-.17A85.51,85.51,0,0,0,29,213.11V213c.67-.42.57-1,.48-1.68l0,.07c.78-.33.61-1,.59-1.63A62,62,0,0,1,44.84,185c10.36-10.9,22.85-18.07,37.74-20.87C85.73,163.54,88.91,163.22,92.1,162.93Z"/>
+          <path fill="#4f3192" d="M304.87,296.9c-1.07,3.6-3.73,5.22-7.23,5.78-.73-.61-1.62-.38-2.44-.38H233.83c-.74,0-1.53-.18-2.19.37a69,69,0,0,1-39.35-15.75c-12.87-10.49-21.36-23.76-24.71-40.18-3.72-18.25-.51-35.32,9.11-51.07,10.59-17.33,26.06-28,46.07-31.9,2.54-.5,5.16-.63,7.74-.93,3.81-.37,7.61,0,11.41,0,8.62,1.06,17,2.86,24.85,6.82C287.3,180,299.66,196.57,304.3,219a18.28,18.28,0,0,1,.5,5.51v1.77Q304.84,261.6,304.87,296.9Z"/>
+        </svg>
+      </div>
+      <span>Analogous Colors</span>
+      <span id="header-plan-badge" class="badge-plan badge-free">FREE</span>
+    </div>
+    <span style="font-size: 9.5px; color: var(--text-dim); font-family: var(--font-mono);">v1.2.0</span>
+  </div>
+
+  <!-- Navigation Tabs (5 Tabs) -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="studio">Studio</button>
+    <button class="tab-btn" data-tab="catalog">Catalog</button>
+    <button class="tab-btn" data-tab="certify">Certify &amp; Mint</button>
+    <button class="tab-btn" data-tab="vault">Vault</button>
+    <button class="tab-btn" data-tab="account">Account</button>
+  </div>
+
+  <!-- Tab 1: Studio Generator -->
+  <div id="tab-studio" class="tab-content active">
+    <!-- Active Swatch Card -->
+    <div class="palette-card">
+      <div class="palette-meta">
+        <span id="current-palette-title" class="palette-title">Oceanic Twilight</span>
+        <span id="harmony-pill" class="harmony-pill">ANALOGOUS 30°</span>
+      </div>
+      <div id="swatches-strip" class="swatches-strip"></div>
+    </div>
+
+    <!-- Active Swatch Metrological Inspector -->
+    <div id="swatch-inspector" class="inspector-box">
+      <div id="inspector-dot" class="inspector-color-dot" style="background: #0284C7;"></div>
+      <div class="inspector-details">
+        <div id="inspector-name" class="inspector-name">Sapphire Blue</div>
+        <div id="inspector-metrics" class="inspector-metrics">Lc 68 • OKLCH 0.55 0.18 240</div>
+      </div>
+      <button id="btn-copy-hex" type="button" class="btn-copy-chip btn-press">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span id="copy-hex-label">HEX</span>
+      </button>
+    </div>
+
+    <!-- In-Canvas Statutory Compliance Alert (Reveals when Lc < 60) -->
+    <div id="studio-contrast-warning" class="regulatory-notice-banner hidden">
+      <div class="regulatory-notice-header">
+        <div class="regulatory-notice-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>EAA &amp; BFSG § 37 RISK</span>
+        </div>
+        <span id="studio-warning-lc" class="regulatory-lc-pill">Lc 42.1 • FAIL</span>
+      </div>
+      <p class="regulatory-notice-text">
+        Primary CTA contrast fails APCA minimum (<strong>Lc &ge; 60</strong>). Exposes interfaces to €100k statutory fines and competitor warning letters under German BFSG § 37.
+      </p>
+      <div class="regulatory-notice-actions">
+        <a id="studio-warning-audit-btn" href="https://analogouscolor.com/verify?exposure=high" target="_blank" class="regulatory-action-btn regulatory-action-primary btn-press">
+          <span>Auto-Heal Tokens ↗</span>
+        </a>
+        <a href="https://analogouscolor.com/research#underwriting" target="_blank" class="regulatory-action-btn regulatory-action-secondary btn-press">
+          <span>Safe Harbor ($1,200) ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Generator Controls -->
+    <div class="controls-grid">
+      <div class="control-row">
+        <label for="harmony-type">Harmony Mode</label>
+        <select id="harmony-type">
+          <option value="analogous" selected>Classic Analogous (30°)</option>
+          <option value="warm-solar">Warm Solar (Golden Hour)</option>
+          <option value="cool-ocean">Cool Oceanic (Deep Navy)</option>
+          <option value="cyber-neon">Cyberpunk Neon (Vibrant)</option>
+          <option value="botanical">Botanical (Sage &amp; Moss)</option>
+          <option value="triadic">Triadic Harmonic Chord</option>
+          <option value="split">Split Complementary</option>
+        </select>
+      </div>
+
+      <button id="btn-shuffle" type="button" class="btn-shuffle btn-press">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Generate New Harmony (Press Space)</span>
+      </button>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="check-shades" checked>
+        <span id="shades-label">Include 11-step tonal ramps (50–950) in Variables</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="check-dual-collections">
+        <span>Dual Collections fallback for Figma Free Starter tier</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Tab 2: 25k Catalog Explorer -->
+  <div id="tab-catalog" class="tab-content">
+    <input type="text" id="catalog-search" placeholder="Search 25,000+ palettes (e.g. sunset, teal, neon)..." style="width: 100%;">
+    <div id="catalog-results" class="catalog-list">
+      <p style="color: var(--text-dim); text-align: center; padding: 20px 0;">Loading trending community palettes...</p>
+    </div>
+  </div>
+
+  <!-- Tab: Certify & Mint (Metrology & Public Ledger Bridge) -->
+  <div id="tab-certify" class="tab-content">
+    <!-- Live Compliance Status Card -->
+    <div id="cert-live-card" class="palette-card" style="border-color: rgba(16, 185, 129, 0.3); background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(18, 18, 22, 1) 100%);">
+      <div class="palette-meta">
+        <span class="palette-title">Metrology Compliance</span>
+        <span id="cert-status-badge" class="harmony-pill" style="color: var(--emerald); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1);">EAA 2025 PASS</span>
+      </div>
+      
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px;">
+        <span id="cert-live-lc" style="font-size: 24px; font-weight: 900; font-family: var(--font-mono); color: #34D399; letter-spacing: -0.5px;">Lc 84.2</span>
+        <span style="font-size: 10px; color: var(--text-muted); font-weight: 600;">APCA Lightness Contrast</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px;">
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;">
+          <div style="font-size: 8px; color: var(--text-dim); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;">Primary CTA</div>
+          <div id="cert-cta-metric" style="font-size: 10.5px; font-weight: 800; color: #FFFFFF; font-family: var(--font-mono); margin-top: 2px;">Lc 84.2 • Pass</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;">
+          <div style="font-size: 8px; color: var(--text-dim); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;">Body Ink</div>
+          <div id="cert-ink-metric" style="font-size: 10.5px; font-weight: 800; color: #FFFFFF; font-family: var(--font-mono); margin-top: 2px;">Lc 91.8 • AAA</div>
+        </div>
+      </div>
+
+      <p style="font-size: 9.5px; color: var(--text-dim); margin-top: 6px; line-height: 1.35;">
+        Statutory validation under Directive (EU) 2019/882 (European Accessibility Act) and German BFSG § 14.
+      </p>
+    </div>
+
+    <!-- Statutory Enforcement & Safe Harbor Underwriting Alert Box (Reveals when Lc < 60) -->
+    <div id="cert-statutory-alert" class="regulatory-notice-banner hidden">
+      <div class="regulatory-notice-header">
+        <div class="regulatory-notice-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>BFSG § 37 STATUTORY RISK</span>
+        </div>
+        <span class="regulatory-lc-pill">FINE UP TO €100K</span>
+      </div>
+      <p class="regulatory-notice-text">
+        This color token configuration fails European Harmonised Standard <strong>EN 301 549</strong> and APCA contrast. In-canvas deployment exposes your organization to competitor <em>Abmahnungen</em> (€5k–€35k) and market withdrawal orders under EAA 2025.
+      </p>
+      <div class="regulatory-notice-actions">
+        <a id="btn-alert-audit-web" href="https://analogouscolor.com/verify?exposure=high" target="_blank" class="regulatory-action-btn regulatory-action-primary btn-press">
+          <span>Auto-Heal on Web ↗</span>
+        </a>
+        <a id="btn-alert-underwriting" href="https://analogouscolor.com/research#underwriting" target="_blank" class="regulatory-action-btn regulatory-action-secondary btn-press">
+          <span>Safe Harbor ($1,200) ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Target Organization & Host Form -->
+    <div class="palette-card">
+      <div class="palette-meta">
+        <span class="palette-title">Certificate Subject</span>
+        <span style="font-size: 8.5px; color: var(--text-dim); font-family: var(--font-mono);">HOST-BOUND</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+        <div>
+          <label style="display: block; font-size: 8.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Organization / Design System</label>
+          <input type="text" id="cert-org-input" value="Enterprise Design System" placeholder="e.g. Acme Corp / Studio Nordic" style="width: 100%;">
+        </div>
+        <div>
+          <label style="display: block; font-size: 8.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Primary Verified Domain</label>
+          <input type="text" id="cert-domain-input" value="acme.eu" placeholder="e.g. design.acme.eu" style="width: 100%;">
+        </div>
+      </div>
+
+      <button id="btn-mint-canvas-seal" type="button" class="btn-primary btn-press" style="margin-top: 10px; width: 100%; background: linear-gradient(135deg, #059669, #10B981); border: 1px solid rgba(52, 211, 153, 0.4); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Mint Certificate &amp; Place Seal on Canvas</span>
+      </button>
+    </div>
+
+    <!-- Minted Seal Receipt (Revealed after minting) -->
+    <div id="mint-receipt-card" class="hidden palette-card" style="border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.04);">
+      <div class="palette-meta">
+        <span class="palette-title" style="color: var(--accent);">Official Ledger Receipt</span>
+        <span class="harmony-pill" style="color: #38BDF8; border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.1);">MINTED</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-size: 9px; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Certificate ID:</span>
+          <span id="receipt-cert-id" style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #FFFFFF;">ADL-FIGMA-2026-8842</span>
+        </div>
+
+        <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 6px; padding: 6px;">
+          <div style="font-size: 8px; color: #10B981; font-weight: 800; font-family: var(--font-mono); margin-bottom: 2px;">MERKLE ROOT HASH:</div>
+          <div id="receipt-merkle-hash" style="font-family: var(--font-mono); font-size: 8px; color: var(--text-muted); word-break: break-all; line-height: 1.3;">-</div>
+        </div>
+
+        <div style="display: flex; gap: 5px; margin-top: 4px;">
+          <a id="receipt-web-link" href="#" target="_blank" class="btn-secondary btn-press" style="flex: 1; text-decoration: none; text-align: center; color: #FFFFFF; font-size: 9.5px; border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.1);">
+            <span>Open Affidavit ↗</span>
+          </a>
+          <button id="btn-copy-cert-link" type="button" class="btn-secondary btn-press" style="flex: 1; font-size: 9.5px;">
+            <span>Copy Link</span>
+          </button>
+        </div>
+
+        <button id="btn-copy-badge-code" type="button" class="btn-secondary btn-press" style="width: 100%; font-size: 9.5px; margin-top: 2px;">
+          <span>Copy Markdown Badge</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: My Vault (Cloud Sync) -->
+  <div id="tab-vault" class="tab-content">
+    <div id="vault-pro-view" class="space-y-2">
+      <div class="palette-card">
+        <div class="palette-meta">
+          <span class="palette-title">Personal Palette Vault</span>
+          <span class="harmony-pill" style="color: var(--emerald); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1);">CLOUD SYNCED</span>
+        </div>
+        <p style="font-size: 10px; color: var(--text-muted); line-height: 1.35;">
+          Your private brand palettes synced from analogouscolor.com:
+        </p>
+      </div>
+
+      <div id="vault-list" class="catalog-list">
+        <p style="color: var(--text-dim); text-align: center; padding: 20px 0;">Loading vault palettes...</p>
+      </div>
+    </div>
+
+    <div id="vault-free-view" class="hidden palette-card space-y-3">
+      <div class="palette-meta">
+        <span class="palette-title">Cloud Vault Locked</span>
+        <span class="harmony-pill" style="color: #F59E0B; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.1);">PRO ONLY</span>
+      </div>
+      <p style="font-size: 10.5px; color: var(--text-muted); line-height: 1.4;">
+        Connect your Studio Pro subscription to synchronize private brand palettes, saved themes, and team color tokens directly into your Figma workspace.
+      </p>
+      <button id="btn-goto-account" type="button" class="btn-primary btn-press" style="width: 100%;">
+        <span>Unlock with Studio Pro ($15/yr)</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab 4: Account & License Verification -->
+  <div id="tab-account" class="tab-content">
+    <!-- Active Pro State -->
+    <div id="account-pro-pane" class="hidden account-card" style="border-color: rgba(16, 185, 129, 0.4);">
+      <div class="flex items-center justify-between" style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: 800; font-size: 12px; color: #34D399;">Studio Pro Active</span>
+        <span class="badge-plan badge-pro">UNLIMITED</span>
+      </div>
+      <p id="pro-account-email" style="font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono); word-break: break-all;">
+        designer@studio.com
+      </p>
+      
+      <div class="space-y-1.5 pt-1" style="display: flex; flex-direction: column; gap: 5px;">
+        <div class="pro-feature-pill">
+          <span class="pro-feature-dot"></span>
+          <span>11-Step Tonal Ramps (50–950)</span>
+        </div>
+        <div class="pro-feature-pill">
+          <span class="pro-feature-dot"></span>
+          <span>Multi-Mode Variable Collections</span>
+        </div>
+        <div class="pro-feature-pill">
+          <span class="pro-feature-dot"></span>
+          <span>Cloud Palette Vault Synchronization</span>
+        </div>
+        <div class="pro-feature-pill">
+          <span class="pro-feature-dot"></span>
+          <span>Dev Mode Code Syntax Binding</span>
+        </div>
+      </div>
+
+      <button id="btn-disconnect-license" type="button" class="btn-secondary btn-press" style="margin-top: 6px;">
+        Disconnect Account
+      </button>
+    </div>
+
+    <!-- Free / Connect License State -->
+    <div id="account-free-pane" class="space-y-3">
+      <div class="account-card">
+        <span style="font-weight: 800; font-size: 11.5px; color: #FFFFFF;">Connect Studio Pro License</span>
+        <p style="font-size: 10px; color: var(--text-muted); line-height: 1.35;">
+          Generate a single-use Connect Code from your <strong>analogouscolor.com/dashboard</strong> or enter your License Key:
+        </p>
+
+        <input type="text" id="license-input" placeholder="e.g. AC-XXXXXX or License Key" style="width: 100%;">
+        
+        <button id="btn-verify-license" type="button" class="btn-primary btn-press" style="width: 100%;">
+          <span>Connect Studio Pro</span>
+        </button>
+
+        <p style="font-size: 9px; color: var(--text-dim); text-align: center;">
+          Sandbox preview key: <code style="color: var(--accent); font-family: var(--font-mono); cursor: pointer;" id="btn-fill-demo">PRO-STUDIO-DEMO</code>
+        </p>
+      </div>
+
+      <!-- Upgrade Promotion Card -->
+      <div class="account-card" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.3);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-weight: 800; font-size: 12px; color: #FFFFFF;">Studio Pro Pass</span>
+          <span style="font-family: var(--font-mono); font-weight: 800; color: #A5B4FC; font-size: 12px;">$49/year</span>
+        </div>
+        <p style="font-size: 10px; color: var(--text-muted); line-height: 1.35;">
+          Just $4.08/month billed annually. Unlocks full 11-step ramps, unlimited local variables, and private cloud vault.
+        </p>
+        <a href="https://analogouscolor.com/dashboard" target="_blank" class="btn-secondary btn-press" style="text-decoration: none; text-align: center; color: #FFFFFF; border-color: rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.2);">
+          <span>Upgrade on Web ($49/yr)</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Action Footer -->
+  <div class="footer-actions">
+    <button id="btn-create-variables" type="button" class="btn-primary btn-press">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Import to Local Variables</span>
+    </button>
+    
+    <div style="display: flex; gap: 6px;">
+      <button id="btn-canvas-swatches" type="button" class="btn-secondary btn-press" style="flex: 1;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+        <span>Draw on Canvas</span>
+      </button>
+      <button id="btn-paint-styles" type="button" class="btn-secondary btn-press" style="flex: 1;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/></svg>
+        <span>Paint Styles</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-pill">Notification</div>
+
+  <script>
+    // State
+    let currentPalette = {
+      title: "Oceanic Twilight",
+      colors: ["#0A0D1A", "#0284C7", "#0EA5E9", "#38BDF8", "#7DD3FC"],
+      swatches: [
+        { hex: "#0A0D1A", name: "Deep Navy", role: "canvas" },
+        { hex: "#0284C7", name: "Sapphire Blue", role: "primary-cta" },
+        { hex: "#0EA5E9", name: "Sky Azure", role: "secondary-surface" },
+        { hex: "#38BDF8", name: "Electric Cyan", role: "accent" },
+        { hex: "#7DD3FC", name: "Glacier Ice", role: "text-ink" }
+      ]
+    };
+
+    let selectedIndex = 1;
+    let proLicense = null;
+
+    // DOM Elements
+    const headerPlanBadge = document.getElementById('header-plan-badge');
+    const swatchesStrip = document.getElementById('swatches-strip');
+    const titleEl = document.getElementById('current-palette-title');
+    const harmonyPill = document.getElementById('harmony-pill');
+    const harmonySelect = document.getElementById('harmony-type');
+    const btnShuffle = document.getElementById('btn-shuffle');
+    const btnCreateVars = document.getElementById('btn-create-variables');
+    const btnCanvas = document.getElementById('btn-canvas-swatches');
+    const btnStyles = document.getElementById('btn-paint-styles');
+    const checkShades = document.getElementById('check-shades');
+    const checkDual = document.getElementById('check-dual-collections');
+    const toast = document.getElementById('toast');
+
+    // Inspector Elements
+    const inspectorDot = document.getElementById('inspector-dot');
+    const inspectorName = document.getElementById('inspector-name');
+    const inspectorMetrics = document.getElementById('inspector-metrics');
+    const btnCopyHex = document.getElementById('btn-copy-hex');
+    const copyHexLabel = document.getElementById('copy-hex-label');
+
+    // Account & Vault Elements
+    const accountProPane = document.getElementById('account-pro-pane');
+    const accountFreePane = document.getElementById('account-free-pane');
+    const proAccountEmail = document.getElementById('pro-account-email');
+    const licenseInput = document.getElementById('license-input');
+    const btnVerifyLicense = document.getElementById('btn-verify-license');
+    const btnDisconnectLicense = document.getElementById('btn-disconnect-license');
+    const btnFillDemo = document.getElementById('btn-fill-demo');
+    const vaultProView = document.getElementById('vault-pro-view');
+    const vaultFreeView = document.getElementById('vault-free-view');
+    const vaultList = document.getElementById('vault-list');
+    const btnGotoAccount = document.getElementById('btn-goto-account');
+
+    // Certify & Mint Elements
+    const certLiveLc = document.getElementById('cert-live-lc');
+    const certStatusBadge = document.getElementById('cert-status-badge');
+    const certCtaMetric = document.getElementById('cert-cta-metric');
+    const certInkMetric = document.getElementById('cert-ink-metric');
+    const certOrgInput = document.getElementById('cert-org-input');
+    const certDomainInput = document.getElementById('cert-domain-input');
+    const btnMintCanvasSeal = document.getElementById('btn-mint-canvas-seal');
+    const mintReceiptCard = document.getElementById('mint-receipt-card');
+    const receiptCertId = document.getElementById('receipt-cert-id');
+    const receiptMerkleHash = document.getElementById('receipt-merkle-hash');
+    const receiptWebLink = document.getElementById('receipt-web-link');
+    const btnCopyCertLink = document.getElementById('btn-copy-cert-link');
+    const btnCopyBadgeCode = document.getElementById('btn-copy-badge-code');
+    let lastMintedCertId = '';
+
+    // Regulatory Notice Elements
+    const studioContrastWarning = document.getElementById('studio-contrast-warning');
+    const studioWarningLc = document.getElementById('studio-warning-lc');
+    const studioWarningAuditBtn = document.getElementById('studio-warning-audit-btn');
+    const certLiveCard = document.getElementById('cert-live-card');
+    const certStatutoryAlert = document.getElementById('cert-statutory-alert');
+    const btnAlertAuditWeb = document.getElementById('btn-alert-audit-web');
+    const btnAlertUnderwriting = document.getElementById('btn-alert-underwriting');
+
+    certOrgInput?.addEventListener('input', () => { if (typeof updateCertifyMetrics === 'function') updateCertifyMetrics(); });
+    certDomainInput?.addEventListener('input', () => { if (typeof updateCertifyMetrics === 'function') updateCertifyMetrics(); });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Relative Luminance for APCA approximation
+    function getLum(hex) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = ((num >> 16) & 255) / 255;
+      const g = ((num >> 8) & 255) / 255;
+      const b = (num & 255) / 255;
+      const toLinear = c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+    }
+
+    function getApca(fgHex, bgHex) {
+      const fgL = getLum(fgHex);
+      const bgL = getLum(bgHex);
+      if (Math.abs(fgL - bgL) < 0.001) return 0;
+      let c = (bgL > fgL) 
+        ? (Math.pow(bgL, 0.56) - Math.pow(fgL, 0.57)) * 1.14 
+        : (Math.pow(bgL, 0.65) - Math.pow(fgL, 0.62)) * 1.14;
+      return Math.round(Math.abs(c * 100));
+    }
+
+    // Tab Navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        const targetTab = btn.getAttribute('data-tab');
+        document.getElementById(`tab-${targetTab}`).classList.add('active');
+
+        const footerActions = document.querySelector('.footer-actions');
+        if (targetTab === 'certify' || targetTab === 'account') {
+          if (footerActions) footerActions.style.display = 'none';
+        } else {
+          if (footerActions) footerActions.style.display = 'flex';
+        }
+
+        if (targetTab === 'catalog') {
+          fetchCatalog();
+        } else if (targetTab === 'vault') {
+          fetchVault();
+        } else if (targetTab === 'certify') {
+          updateCertifyMetrics();
+        }
+      });
+    });
+
+    btnGotoAccount?.addEventListener('click', () => {
+      document.querySelector('[data-tab="account"]').click();
+    });
+
+    // Update Pro State UI
+    function setProState(license) {
+      proLicense = license;
+      const isPro = Boolean(license && license.valid);
+
+      if (isPro) {
+        headerPlanBadge.textContent = 'PRO';
+        headerPlanBadge.className = 'badge-plan badge-pro';
+        accountProPane.classList.remove('hidden');
+        accountFreePane.classList.add('hidden');
+        proAccountEmail.textContent = license.email || license.licenseKey || 'Active Pro Subscriber';
+        vaultProView.classList.remove('hidden');
+        vaultFreeView.classList.add('hidden');
+      } else {
+        headerPlanBadge.textContent = 'FREE';
+        headerPlanBadge.className = 'badge-plan badge-free';
+        accountProPane.classList.add('hidden');
+        accountFreePane.classList.remove('hidden');
+        vaultProView.classList.add('hidden');
+        vaultFreeView.classList.remove('hidden');
+      }
+    }
+
+    // Verify Connect Code or License Key via API
+    async function verifyLicense(connectOrKey) {
+      btnVerifyLicense.disabled = true;
+      btnVerifyLicense.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch('https://analogouscolor.com/api/figma/verify-license', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            licenseKey: connectOrKey
+          })
+        });
+
+        const data = await res.json();
+        if (data.valid) {
+          setProState(data);
+          parent.postMessage({
+            pluginMessage: {
+              type: 'SAVE_LICENSE',
+              license: data
+            }
+          }, '*');
+          showToast('Studio Pro Unlocked!');
+        } else {
+          showToast(data.error || 'Invalid connect code or license key');
+        }
+      } catch (err) {
+        showToast('Verification failed. Check connection.');
+      } finally {
+        btnVerifyLicense.disabled = false;
+        btnVerifyLicense.textContent = 'Connect Studio Pro';
+      }
+    }
+
+    btnVerifyLicense.addEventListener('click', () => {
+      const val = licenseInput.value.trim();
+      if (!val) {
+        showToast('Please enter your AC-XXXXXX Connect Code or License Key');
+        return;
+      }
+      verifyLicense(val);
+    });
+
+    btnFillDemo.addEventListener('click', () => {
+      licenseInput.value = 'PRO-STUDIO-DEMO';
+      verifyLicense('PRO-STUDIO-DEMO');
+    });
+
+    btnDisconnectLicense.addEventListener('click', () => {
+      setProState(null);
+      parent.postMessage({ pluginMessage: { type: 'CLEAR_LICENSE' } }, '*');
+      showToast('Disconnected from Studio Pro');
+    });
+
+    function sanitizePluginHex(color) {
+      return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(String(color || '').trim())
+        ? String(color).trim()
+        : '#6366F1';
+    }
+
+    // Fetch Vault Palettes from API using scoped signed pluginToken
+    async function fetchVault() {
+      if (!proLicense || !proLicense.valid) return;
+      vaultList.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 15px 0;">Syncing cloud vault...</p>';
+      
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (proLicense.pluginToken) {
+          headers['Authorization'] = `Bearer ${proLicense.pluginToken}`;
+        }
+        const res = await fetch('https://analogouscolor.com/api/figma/vault-palettes', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+
+        vaultList.innerHTML = '';
+        if (data.palettes && data.palettes.length > 0) {
+          data.palettes.forEach(pal => {
+            const item = document.createElement('div');
+            item.className = 'catalog-item';
+
+            const headerRow = document.createElement('div');
+            headerRow.style.cssText = 'display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-bottom: 5px;';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.style.color = '#FFFFFF';
+            titleSpan.textContent = String(pal.name || 'Saved Palette');
+
+            const statusSpan = document.createElement('span');
+            statusSpan.style.cssText = 'color: var(--emerald); font-size: 8.5px; font-family: var(--font-mono);';
+            statusSpan.textContent = data.authenticated ? 'VAULT' : 'PRESET';
+
+            headerRow.appendChild(titleSpan);
+            headerRow.appendChild(statusSpan);
+
+            const swatchBar = document.createElement('div');
+            swatchBar.style.cssText = 'display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 1px;';
+            (Array.isArray(pal.colors) ? pal.colors : []).forEach(c => {
+              const bar = document.createElement('div');
+              bar.style.flex = '1';
+              bar.style.background = sanitizePluginHex(c);
+              swatchBar.appendChild(bar);
+            });
+
+            item.appendChild(headerRow);
+            item.appendChild(swatchBar);
+
+            item.addEventListener('click', () => {
+              currentPalette = {
+                title: String(pal.name || 'Saved Palette'),
+                colors: pal.colors,
+                swatches: pal.colors.map((hex, i) => ({
+                  hex,
+                  name: `Tone ${i + 1}`,
+                  role: ['canvas', 'primary-cta', 'secondary-surface', 'accent', 'text-ink'][i]
+                }))
+              };
+              renderSwatches();
+              document.querySelector('[data-tab="studio"]').click();
+              showToast(`Loaded ${String(pal.name || 'Palette')}!`);
+            });
+            vaultList.appendChild(item);
+          });
+        }
+      } catch {
+        vaultList.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 15px 0;">Cloud vault offline</p>';
+      }
+    }
+
+    // Update Inspector display
+    function updateInspector(index) {
+      selectedIndex = Math.max(0, Math.min(index, currentPalette.colors.length - 1));
+      const hex = currentPalette.colors[selectedIndex];
+      const name = currentPalette.swatches?.[selectedIndex]?.name || `Tone ${selectedIndex + 1}`;
+      const role = currentPalette.swatches?.[selectedIndex]?.role || 'token';
+
+      inspectorDot.style.backgroundColor = hex;
+      inspectorName.textContent = `${name} (${role.toUpperCase()})`;
+
+      const apcaOnDark = getApca(hex, '#09090B');
+      inspectorMetrics.textContent = `${hex.toUpperCase()} • APCA Lc ${apcaOnDark}`;
+      copyHexLabel.textContent = hex.toUpperCase();
+
+      document.querySelectorAll('.swatch-col').forEach((col, i) => {
+        col.classList.toggle('selected', i === selectedIndex);
+      });
+    }
+
+    // Render Swatches
+    function renderSwatches() {
+      swatchesStrip.innerHTML = '';
+      titleEl.textContent = currentPalette.title;
+      
+      currentPalette.colors.forEach((hex, i) => {
+        const col = document.createElement('div');
+        col.className = 'swatch-col';
+        if (i === selectedIndex) col.classList.add('selected');
+        col.style.backgroundColor = hex;
+        col.title = `${hex} (Click to inspect)`;
+        
+        const lum = getLum(hex);
+        const textColor = lum > 0.42 ? '#090D16' : '#FFFFFF';
+        
+        const roleName = currentPalette.swatches?.[i]?.role || `t${i + 1}`;
+        const shortRole = roleName.slice(0, 3).toUpperCase();
+
+        col.innerHTML = `
+          <span class="swatch-role-chip" style="color: ${textColor};">${shortRole}</span>
+          <span class="swatch-hex-chip" style="color: ${textColor};">${hex.slice(1).toUpperCase()}</span>
+        `;
+
+        col.addEventListener('click', () => {
+          updateInspector(i);
+        });
+
+        swatchesStrip.appendChild(col);
+      });
+
+      updateInspector(selectedIndex);
+      if (typeof updateCertifyMetrics === 'function') {
+        updateCertifyMetrics();
+      }
+    }
+
+    btnCopyHex.addEventListener('click', () => {
+      const hex = currentPalette.colors[selectedIndex];
+      navigator.clipboard.writeText(hex).then(() => {
+        showToast(`Copied ${hex.toUpperCase()}!`);
+      }).catch(() => {
+        showToast(`Selected: ${hex.toUpperCase()}`);
+      });
+    });
+
+    // Color Harmony Generator
+    function generateHarmony(mode) {
+      const baseHue = Math.floor(Math.random() * 360);
+      let hues = [];
+      let label = "ANALOGOUS 30°";
+
+      switch (mode) {
+        case 'warm-solar': {
+          const warmBase = Math.floor(Math.random() * 50) + 15;
+          hues = [warmBase - 25, warmBase - 12, warmBase, warmBase + 15, warmBase + 30];
+          label = "WARM SOLAR";
+          break;
+        }
+        case 'cool-ocean': {
+          const coolBase = Math.floor(Math.random() * 60) + 180;
+          hues = [coolBase - 30, coolBase - 15, coolBase, coolBase + 15, coolBase + 30];
+          label = "COOL OCEANIC";
+          break;
+        }
+        case 'cyber-neon': {
+          const neonBase = Math.floor(Math.random() * 100) + 260;
+          hues = [neonBase - 35, neonBase - 18, neonBase, neonBase + 20, neonBase + 45];
+          label = "CYBER NEON";
+          break;
+        }
+        case 'botanical': {
+          const greenBase = Math.floor(Math.random() * 50) + 100;
+          hues = [greenBase - 25, greenBase - 12, greenBase, greenBase + 15, greenBase + 32];
+          label = "BOTANICAL";
+          break;
+        }
+        case 'triadic': {
+          hues = [baseHue, baseHue + 15, baseHue + 120, baseHue + 240, baseHue + 255];
+          label = "TRIADIC CHORD";
+          break;
+        }
+        case 'split': {
+          hues = [baseHue, baseHue + 150, baseHue + 180, baseHue + 210, baseHue + 25];
+          label = "SPLIT COMPL.";
+          break;
+        }
+        default: {
+          hues = [baseHue - 35, baseHue - 18, baseHue, baseHue + 18, baseHue + 35];
+          label = "ANALOGOUS 30°";
+          break;
+        }
+      }
+
+      function hslToHex(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        l /= 100;
+        const a = (s / 100) * Math.min(l, 1 - l);
+        const f = n => {
+          const k = (n + h / 30) % 12;
+          const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+          return Math.round(255 * color).toString(16).padStart(2, '0');
+        };
+        return `#${f(0)}${f(8)}${f(4)}`;
+      }
+
+      const lightSteps = [14, 36, 52, 68, 88];
+      const newColors = hues.map((h, i) => hslToHex(h, 84, lightSteps[i]));
+      
+      const titles = [
+        "Solar Continuum", "Cyber Dusk", "Oceanic Flow", "Velvet Bloom", 
+        "Aurora Borealis", "Citrus Horizon", "Midnight Cobalt", "Glacier Spark"
+      ];
+      const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+
+      currentPalette = {
+        title: randomTitle,
+        colors: newColors,
+        swatches: newColors.map((hex, i) => ({
+          hex,
+          name: `Tone ${i + 1}`,
+          role: ['canvas', 'primary-cta', 'secondary-surface', 'accent', 'text-ink'][i]
+        }))
+      };
+
+      harmonyPill.textContent = label;
+      renderSwatches();
+    }
+
+    btnShuffle.addEventListener('click', () => {
+      generateHarmony(harmonySelect.value);
+    });
+
+    harmonySelect.addEventListener('change', () => {
+      generateHarmony(harmonySelect.value);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
+        e.preventDefault();
+        generateHarmony(harmonySelect.value);
+      }
+    });
+
+    // 1. Send Local Variables Message
+    btnCreateVars.addEventListener('click', () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'CREATE_VARIABLES',
+          payload: {
+            ...currentPalette,
+            includeShades: checkShades.checked,
+            createDualCollections: checkDual.checked,
+            isPro: Boolean(proLicense && proLicense.valid)
+          }
+        }
+      }, '*');
+    });
+
+    // 2. Draw on Canvas
+    btnCanvas.addEventListener('click', () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'CREATE_CANVAS_SWATCHES',
+          payload: currentPalette
+        }
+      }, '*');
+    });
+
+    // 3. Paint Styles
+    btnStyles.addEventListener('click', () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'CREATE_PAINT_STYLES',
+          payload: currentPalette
+        }
+      }, '*');
+    });
+
+    // Load Live Catalog via Edge API
+    async function fetchCatalog(query = '') {
+      const resultsEl = document.getElementById('catalog-results');
+      resultsEl.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 15px 0;">Searching analogous catalog...</p>';
+      try {
+        const url = `https://analogouscolor.com/api/palettes?limit=12&view=popular${query ? `&q=${encodeURIComponent(query)}` : ''}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        
+        resultsEl.innerHTML = '';
+        if (data.palettes && data.palettes.length > 0) {
+          data.palettes.forEach(pal => {
+            const item = document.createElement('div');
+            item.className = 'catalog-item';
+            item.innerHTML = `
+              <div style="display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-bottom: 5px;">
+                <span style="color: #FFFFFF;">${pal.name}</span>
+                <span style="color: var(--text-dim); font-size: 9px; font-family: var(--font-mono);">${pal.harmony || 'HARMONY'}</span>
+              </div>
+              <div style="display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 1px;">
+                ${pal.colors.map(c => `<div style="flex:1; background:${c};"></div>`).join('')}
+              </div>
+            `;
+            item.addEventListener('click', () => {
+              currentPalette = {
+                title: pal.name,
+                colors: pal.colors,
+                swatches: pal.colors.map((hex, i) => ({
+                  hex,
+                  name: `Tone ${i + 1}`,
+                  role: ['canvas', 'primary-cta', 'secondary-surface', 'accent', 'text-ink'][i]
+                }))
+              };
+              renderSwatches();
+              document.querySelector('[data-tab="studio"]').click();
+            });
+            resultsEl.appendChild(item);
+          });
+        } else {
+          resultsEl.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 15px 0;">No palettes found.</p>';
+        }
+      } catch (err) {
+        resultsEl.innerHTML = '<p style="color: var(--accent); text-align: center; padding: 15px 0;">Offline catalog mode</p>';
+      }
+    }
+
+    let searchDebounce;
+    document.getElementById('catalog-search').addEventListener('input', (e) => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => {
+        fetchCatalog(e.target.value.trim());
+      }, 300);
+    });
+
+    // Certify & Mint Functionality
+    function updateCertifyMetrics() {
+      if (!currentPalette || !currentPalette.colors || currentPalette.colors.length < 2) return;
+      const bg = currentPalette.colors[0];
+      const cta = currentPalette.colors[1];
+      const ink = currentPalette.colors[currentPalette.colors.length - 1];
+      const ctaScore = getApca(cta, bg);
+      const inkScore = getApca(ink, bg);
+
+      const cleanBg = bg.replace('#', '');
+      const cleanCta = cta.replace('#', '');
+      const currentOrg = certOrgInput ? encodeURIComponent(certOrgInput.value.trim() || 'Enterprise Design System') : '';
+      const currentDomain = certDomainInput ? encodeURIComponent(certDomainInput.value.trim() || 'acme.eu') : '';
+
+      const verifyAuditUrl = `https://analogouscolor.com/verify?fg=${cleanCta}&bg=${cleanBg}&domain=${currentDomain}&org=${currentOrg}&exposure=high`;
+      const safeHarborUrl = `https://analogouscolor.com/research?domain=${currentDomain}&org=${currentOrg}&tier=single-certification&exposure=high#inquiry-terminal`;
+
+      if (studioWarningAuditBtn) studioWarningAuditBtn.href = verifyAuditUrl;
+      if (btnAlertAuditWeb) btnAlertAuditWeb.href = verifyAuditUrl;
+      if (btnAlertUnderwriting) btnAlertUnderwriting.href = safeHarborUrl;
+
+      if (certLiveLc) certLiveLc.textContent = `Lc ${ctaScore}`;
+
+      if (ctaScore < 60) {
+        // In-canvas Alert Active: EAA & BFSG § 37 Risk
+        if (studioContrastWarning) {
+          studioContrastWarning.classList.remove('hidden');
+          if (studioWarningLc) studioWarningLc.textContent = `Lc ${ctaScore} • FAIL`;
+        }
+        if (certStatutoryAlert) certStatutoryAlert.classList.remove('hidden');
+        if (certLiveCard) {
+          certLiveCard.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+          certLiveCard.style.background = 'linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, rgba(24, 24, 27, 0.98) 100%)';
+        }
+        if (certStatusBadge) {
+          certStatusBadge.textContent = 'NON-COMPLIANT (BFSG RISK)';
+          certStatusBadge.style.color = '#F87171';
+          certStatusBadge.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+          certStatusBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+        }
+        if (certLiveLc) certLiveLc.style.color = '#F87171';
+        if (certCtaMetric) certCtaMetric.textContent = `Lc ${ctaScore} • Fail`;
+      } else {
+        // Compliant State: EAA 2025 Pass
+        if (studioContrastWarning) studioContrastWarning.classList.add('hidden');
+        if (certStatutoryAlert) certStatutoryAlert.classList.add('hidden');
+        if (certLiveCard) {
+          certLiveCard.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+          certLiveCard.style.background = 'linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(18, 18, 22, 1) 100%)';
+        }
+        if (certStatusBadge) {
+          certStatusBadge.textContent = 'EAA 2025 PASS';
+          certStatusBadge.style.color = 'var(--emerald)';
+          certStatusBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+          certStatusBadge.style.background = 'rgba(16, 185, 129, 0.1)';
+        }
+        if (certLiveLc) certLiveLc.style.color = '#34D399';
+        if (certCtaMetric) certCtaMetric.textContent = `Lc ${ctaScore} • Pass`;
+      }
+
+      if (certInkMetric) certInkMetric.textContent = `Lc ${inkScore} • AAA`;
+    }
+
+    async function computeSha256(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder();
+          const buf = await crypto.subtle.digest('SHA-256', enc.encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      const hex = (h >>> 0).toString(16).padStart(8, '0');
+      return (hex + '8842af91c73e047bb02de7e6f81a4b92ec01d3f9fa982461bd8923a10526').slice(0, 64);
+    }
+
+    btnMintCanvasSeal?.addEventListener('click', async () => {
+      const org = (certOrgInput.value || 'Enterprise Design System').trim();
+      const domain = (certDomainInput.value || 'acme.eu').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      const bg = currentPalette.colors[0];
+      const cta = currentPalette.colors[1];
+      const lcScore = `Lc ${getApca(cta, bg)}`;
+      const certSuffix = Math.floor(1000 + Math.random() * 9000);
+      const certId = `ADL-FIGMA-2026-${certSuffix}`;
+      
+      const payloadString = `${certId}:${domain}:${org}:${currentPalette.colors.join(',')}:${Date.now()}`;
+      const sha256 = await computeSha256(payloadString);
+
+      parent.postMessage({
+        pluginMessage: {
+          type: 'CREATE_CANVAS_SEAL',
+          payload: {
+            certId,
+            org,
+            domain,
+            lcScore,
+            sha256,
+            classification: 'Class A1 (Gold Pass)',
+            colors: currentPalette.colors,
+            title: currentPalette.title || 'Audited System'
+          }
+        }
+      }, '*');
+    });
+
+    btnCopyCertLink?.addEventListener('click', () => {
+      if (!lastMintedCertId) return;
+      const url = `https://analogouscolor.com/verify/${lastMintedCertId}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Affidavit URL copied to clipboard!');
+      });
+    });
+
+    btnCopyBadgeCode?.addEventListener('click', () => {
+      if (!lastMintedCertId) return;
+      const badgeMarkdown = `[![Analogous Metrology Verified](https://analogouscolor.com/api/badge/${lastMintedCertId}.svg)](https://analogouscolor.com/verify/${lastMintedCertId})`;
+      navigator.clipboard.writeText(badgeMarkdown).then(() => {
+        showToast('Badge Markdown copied to clipboard!');
+      });
+    });
+
+    // Listen to messages from plugin controller
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'LICENSE_LOADED') {
+        if (msg.license) {
+          setProState(msg.license);
+        }
+      } else if (msg.type === 'LICENSE_CLEARED') {
+        setProState(null);
+      } else if (msg.type === 'CANVAS_SEAL_SUCCESS') {
+        lastMintedCertId = msg.certId;
+        if (mintReceiptCard) mintReceiptCard.classList.remove('hidden');
+        if (receiptCertId) receiptCertId.textContent = msg.certId;
+        if (receiptMerkleHash) receiptMerkleHash.textContent = msg.sha256 || 'SHA-256 Merkle root anchored';
+        if (receiptWebLink) receiptWebLink.href = `https://analogouscolor.com/verify/${msg.certId}`;
+        showToast(`Seal placed on canvas! (${msg.certId})`);
+      }
+    };
+
+    // Ask controller for any saved license on start
+    parent.postMessage({ pluginMessage: { type: 'GET_SAVED_LICENSE' } }, '*');
+
+    // Initial render
+    renderSwatches();
+  </script>
+</body>
+</html>

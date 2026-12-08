@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Launch Browser-Local Color Studio
+    url: https://analogouscolor.com/generate
+    about: Generate OKLCH harmonies, 36 UI previews, and Tailwind v4 tokens directly in your browser.
+  - name: Run Live URL or Token APCA Audit
+    url: https://analogouscolor.com/verify
+    about: Measure WCAG 2.2 AA/AAA, APCA-W3 Lc, and dark-mode OLED halation without opening an issue.
+  - name: Community Discussions & Showcase Gallery
+    url: https://github.com/SudarshanAnand/analogouscolors/discussions
+    about: Share your ChromaSprite cards, palettes, and Figma variable questions.

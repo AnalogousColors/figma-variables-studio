@@ -1,0 +1,47 @@
+name: Bug Report
+description: Report a layout defect, color calculation discrepancy, or runtime bug in an open-source package or studio.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: studio
+    attributes:
+      label: Affected Studio / Package
+      options:
+        - /generate (Palette Generator)
+        - /visualizer (36-UI Visualizer)
+        - /cutout-studio (Cutout Studio)
+        - /daily-palette (Daily Palette Lab)
+        - /mood-board (Mood Board Studio)
+        - /badge-studio (Badge & ChromaSprites)
+        - /verify & /contrast-checker
+        - Open-Source Package / Exporter
+    validations:
+      required: true
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport / Environment
+      options:
+        - Desktop (Chrome / Edge / Firefox)
+        - Desktop Safari (macOS)
+        - Mobile iOS (Safari)
+        - Mobile Android (Chrome)
+        - Node.js / CLI Runtime
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly along with expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open...
+        2. Select hex / preset...
+        3. Observe...
